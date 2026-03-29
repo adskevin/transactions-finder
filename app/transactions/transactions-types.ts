@@ -29,12 +29,12 @@ export type TransactionsDashboardMeta = {
   employeesByAmount: EmployeeByAmount[];
   totalTransactionsFromTopUser: number;
   totalOnlyAlphaTransactionsFromTopUser: number;
+  totalAlphaAmount: number;
 };
 
 export type TransactionsDashboardPayload = {
   id: string;
   result: string[];
-  totalAlphaAmount: number;
 };
 
 export type TransactionsDashboardData = {

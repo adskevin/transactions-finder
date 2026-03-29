@@ -1,12 +1,12 @@
 import { HttpClient } from "@/lib/http-client";
 import { Transaction } from "@/app/transactions/transactions-types";
 
-type TaskPayload = {
+export type TaskPayload = {
   id: string;
   transactions: Transaction[];
 };
 
-type SubmitTaskResponse = {
+export type SubmitTaskResponse = {
   id: string;
   result: string[];
 };

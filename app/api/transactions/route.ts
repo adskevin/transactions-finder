@@ -21,9 +21,8 @@ export async function GET(request: NextRequest) {
   const payload = {
     id: taskId,
     result: transactionsIdList,
-    totalAlphaAmount,
   };
-
+  
   const data = {
     meta: {
       totalTransactions: task.transactions.length,
@@ -31,6 +30,7 @@ export async function GET(request: NextRequest) {
       employeesByAmount: employeesByTotalAmountOrdered,
       totalTransactionsFromTopUser: transactionsFromUser.length,
       totalOnlyAlphaTransactionsFromTopUser: onlyAlpha.length,
+      totalAlphaAmount,
     },
     payload,
   };

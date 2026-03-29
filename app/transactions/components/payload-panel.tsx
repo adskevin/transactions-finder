@@ -1,10 +1,6 @@
 import type { TransactionsDashboardPayload } from "../transactions-types";
 
-type PayloadPanelProps = {
-  payload: TransactionsDashboardPayload;
-};
-
-export function PayloadPanel({ payload }: PayloadPanelProps) {
+export function PayloadPanel({ payload }: { payload: TransactionsDashboardPayload }) {
   const { id, result } = payload;
 
   return (

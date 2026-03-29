@@ -39,7 +39,7 @@ export function TransactionsDashboard({ data, yearLabel }: TransactionsDashboard
         />
         <StatCard
           label="Total alpha amount (top user)"
-          value={formatUsdFromCents(payload.totalAlphaAmount)}
+          value={formatUsdFromCents(meta.totalAlphaAmount)}
           hint="Sum of alpha-type transaction amounts included in the payload result."
         />
       </div>
