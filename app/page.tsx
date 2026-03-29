@@ -9,11 +9,11 @@ export default function Home() {
             File-based routing
           </h1>
           <p className="mt-3 max-w-xl text-base leading-7 text-zinc-600 dark:text-zinc-400">
-            No App Router do Next.js, cada URL corresponde a ficheiros em{" "}
+            In the Next.js App Router, each URL maps to files under{" "}
             <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-sm dark:bg-white/10">
               app/
             </code>
-            . Rotas API ficam em{" "}
+            . API routes live in{" "}
             <code className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-sm dark:bg-white/10">
               app/api/.../route.ts
             </code>
@@ -36,15 +36,15 @@ export default function Home() {
               <code className="font-mono text-xs">app/transactions/page.tsx</code>
             </li>
             <li>
-              Adiciona pastas com{" "}
+              Add folders with{" "}
               <code className="rounded bg-black/5 px-1 font-mono text-xs dark:bg-white/10">
                 page.tsx
               </code>{" "}
-              para novas páginas;{" "}
+              for new pages;{" "}
               <code className="rounded bg-black/5 px-1 font-mono text-xs dark:bg-white/10">
                 layout.tsx
               </code>{" "}
-              para layouts partilhados.
+              for shared layouts.
             </li>
           </ul>
         </section>

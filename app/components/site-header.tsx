@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/", label: "Início" },
-  { href: "/transactions", label: "Transações" },
+  { href: "/", label: "Home" },
+  { href: "/transactions", label: "Transactions" },
 ] as const;
 
 export function SiteHeader() {
@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="border-b border-black/8 dark:border-white/10">
       <nav
         className="mx-auto flex max-w-3xl items-center gap-6 px-4 py-3 text-sm font-medium"
-        aria-label="Principal"
+        aria-label="Main"
       >
         {links.map(({ href, label }) => (
           <Link

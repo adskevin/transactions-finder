@@ -1,5 +1,5 @@
 import { HttpClient } from "@/lib/http-client";
-import { Transaction } from "@/lib/transactions-store";
+import { Transaction } from "@/app/transactions/transactions-types";
 
 type TaskPayload = {
   id: string;

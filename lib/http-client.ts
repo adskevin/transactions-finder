@@ -28,7 +28,7 @@ export const httpClient: HttpClient = {
 
 async function handleResponse<T>(response: Response): Promise<T> {
     if (!response.ok) {
-        const error = await response.json().catch(() => ({ message: 'Erro desconhecido' }));
+        const error = await response.json().catch(() => ({ message: "Unknown error" }));
         throw new Error(error.message || `HTTP Error: ${response.status}`);
     }
     return response.json();
