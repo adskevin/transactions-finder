@@ -17,9 +17,7 @@ export default function TransactionsPage() {
       .then(async (res) => {
         const body = (await res.json()) as TransactionsApiResponse & { error?: string };
         if (!res.ok) {
-          throw new Error(
-            typeof body.error === "string" ? body.error : `Error ${res.status}`,
-          );
+          throw new Error(typeof body.error === "string" ? body.error : `Error ${res.status}`);
         }
         return body;
       })
@@ -55,8 +53,7 @@ export default function TransactionsPage() {
           <code className="rounded bg-black/5 px-1 py-0.5 font-mono text-xs dark:bg-white/10">
             GET /api/transactions
           </code>{" "}
-          for year{" "}
-          <span className="font-medium text-zinc-800 dark:text-zinc-200">{year}</span>.
+          for year <span className="font-medium text-zinc-800 dark:text-zinc-200">{year}</span>.
         </p>
 
         {loading ? (
@@ -71,9 +68,7 @@ export default function TransactionsPage() {
         ) : response?.data ? (
           <TransactionsDashboard data={response.data} yearLabel={String(year)} />
         ) : (
-          <p className="mt-8 text-sm text-zinc-500 dark:text-zinc-400">
-            No data in the response.
-          </p>
+          <p className="mt-8 text-sm text-zinc-500 dark:text-zinc-400">No data in the response.</p>
         )}
       </main>
     </div>

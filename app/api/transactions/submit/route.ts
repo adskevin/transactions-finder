@@ -9,9 +9,7 @@ const DEFAULT_ERROR_BY_STATUS: Record<number, string> = {
   503: "Error communicating with database",
 };
 
-function isTransactionsDashboardPayload(
-  body: unknown,
-): body is TransactionsDashboardPayload {
+function isTransactionsDashboardPayload(body: unknown): body is TransactionsDashboardPayload {
   if (body === null || typeof body !== "object") return false;
   const o = body as Record<string, unknown>;
   if (typeof o.id !== "string" || !Array.isArray(o.result)) return false;
@@ -47,22 +45,13 @@ export async function POST(request: NextRequest) {
       DEFAULT_ERROR_BY_STATUS[normalizedStatus] ?? DEFAULT_ERROR_BY_STATUS[503];
 
     if (normalizedStatus === 400) {
-      return NextResponse.json(
-        { error: message || fallbackMessage },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: message || fallbackMessage }, { status: 400 });
     }
 
     if (normalizedStatus === 404) {
-      return NextResponse.json(
-        { error: message || fallbackMessage },
-        { status: 404 },
-      );
+      return NextResponse.json({ error: message || fallbackMessage }, { status: 404 });
     }
 
-    return NextResponse.json(
-      { error: message || fallbackMessage },
-      { status: 503 },
-    );
+    return NextResponse.json({ error: message || fallbackMessage }, { status: 503 });
   }
 }

@@ -23,9 +23,7 @@ export function TransactionsDashboard({ data, yearLabel }: TransactionsDashboard
         />
         <StatCard
           label="Top 1 total amount (year)"
-          value={
-            topOneAmount != null ? formatUsdFromCents(topOneAmount) : "—"
-          }
+          value={topOneAmount != null ? formatUsdFromCents(topOneAmount) : "—"}
           hint="Sum of amounts for the #1 employee in the filtered year."
         />
         <StatCard

@@ -1,4 +1,7 @@
-import type { Transaction, TransactionsDashboardPayload } from "@/app/transactions/transactions-types";
+import type {
+  Transaction,
+  TransactionsDashboardPayload,
+} from "@/app/transactions/transactions-types";
 import type { HttpClient } from "@/lib/http-client";
 import { HttpClientError } from "@/lib/http-client";
 

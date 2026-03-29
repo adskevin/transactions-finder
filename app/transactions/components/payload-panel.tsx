@@ -10,9 +10,7 @@ type PayloadPanelProps = {
 export function PayloadPanel({ payload }: PayloadPanelProps) {
   const { id, result } = payload;
   const [submitting, setSubmitting] = useState(false);
-  const [submitResult, setSubmitResult] = useState<string | null>(
-    null,
-  );
+  const [submitResult, setSubmitResult] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   async function handleSubmitTask() {

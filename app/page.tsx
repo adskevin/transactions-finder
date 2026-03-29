@@ -32,8 +32,7 @@ export default function Home() {
               >
                 /transactions
               </Link>{" "}
-              —{" "}
-              <code className="font-mono text-xs">app/transactions/page.tsx</code>
+              — <code className="font-mono text-xs">app/transactions/page.tsx</code>
             </li>
             <li>
               Add folders with{" "}
@@ -59,9 +58,7 @@ export default function Home() {
             </li>
             <li>
               <code className="font-mono text-xs">GET /api/transactions</code> —{" "}
-              <code className="font-mono text-xs">
-                app/api/transactions/route.ts
-              </code>
+              <code className="font-mono text-xs">app/api/transactions/route.ts</code>
             </li>
           </ul>
         </section>
