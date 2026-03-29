@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { TransactionsDashboardPayload } from "../transactions-types";
+import type {
+  SubmitTaskApiResponse,
+  TransactionsDashboardPayload,
+} from "../transactions-types";
 
 type PayloadPanelProps = {
   payload: TransactionsDashboardPayload;
@@ -24,14 +27,14 @@ export function PayloadPanel({ payload }: PayloadPanelProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const text = await res.text();
+      const body = (await res.json()) as SubmitTaskApiResponse & { error?: string };
 
       if (!res.ok) {
-        setSubmitError(text || `Error ${res.status}`);
+        setSubmitError(body.error || `Error ${res.status}`);
         return;
       }
 
-      setSubmitResult(text);
+      setSubmitResult(body.data);
     } catch {
       setSubmitError("Request failed");
     } finally {

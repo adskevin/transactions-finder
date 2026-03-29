@@ -57,15 +57,15 @@ describe("POST /api/transactions/submit", () => {
     });
   });
 
-  it("returns 200 and success text when submitTask succeeds", async () => {
-    mockedSubmitTask.mockResolvedValue("ok" as SubmitTaskResponse);
+  it('returns 200 and maps external "Correct" to internal "Success"', async () => {
+    mockedSubmitTask.mockResolvedValue("Correct" as SubmitTaskResponse);
     const request = createJsonRequest({ id: "task-1", result: ["tx-1", "tx-2"] });
 
     const response = await POST(request as never);
 
     expect(response.status).toBe(200);
-    expect(response.headers.get("content-type")).toContain("text/plain");
-    expect(await response.text()).toBe("Success");
+    expect(response.headers.get("content-type")).toContain("application/json");
+    expect(await response.json()).toEqual({ data: "Success" });
   });
 
   it("returns 400 and service message for TaskServiceError status 400", async () => {

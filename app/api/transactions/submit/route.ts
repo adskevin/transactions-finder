@@ -8,6 +8,9 @@ const DEFAULT_ERROR_BY_STATUS: Record<number, string> = {
   404: "Value not found for specified ID",
   503: "Error communicating with database",
 };
+const SUCCESS_RESPONSE_BY_EXTERNAL_TEXT: Record<string, string> = {
+  Correct: "Success",
+};
 
 function isTransactionsDashboardPayload(body: unknown): body is TransactionsDashboardPayload {
   if (body === null || typeof body !== "object") return false;
@@ -32,11 +35,9 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    await submitTask(body, httpClient);
-    return new NextResponse("Success", {
-      status: 200,
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
-    });
+    const result = await submitTask(body, httpClient);
+    const normalizedSuccess = SUCCESS_RESPONSE_BY_EXTERNAL_TEXT[result] ?? "Success";
+    return NextResponse.json({ data: normalizedSuccess }, { status: 200 });
   } catch (e) {
     const status = e instanceof TaskServiceError ? e.status : 503;
     const normalizedStatus = [400, 404, 503].includes(status) ? status : 503;
