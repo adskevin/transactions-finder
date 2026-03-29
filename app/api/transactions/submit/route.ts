@@ -37,22 +37,23 @@ export async function POST(request: NextRequest) {
   try {
     const result = await submitTask(body, httpClient);
     const normalizedSuccess = SUCCESS_RESPONSE_BY_EXTERNAL_TEXT[result] ?? "Success";
-    return NextResponse.json({ data: normalizedSuccess }, { status: 200 });
+    return NextResponse.json({ data: normalizedSuccess, raw: result }, { status: 200 });
   } catch (e) {
     const status = e instanceof TaskServiceError ? e.status : 503;
     const normalizedStatus = [400, 404, 503].includes(status) ? status : 503;
-    const message = e instanceof Error ? e.message : "Submit failed";
+    const rawMessage = e instanceof Error ? e.message : "Submit failed";
     const fallbackMessage =
       DEFAULT_ERROR_BY_STATUS[normalizedStatus] ?? DEFAULT_ERROR_BY_STATUS[503];
+    const normalizedErrorMessage = fallbackMessage;
 
     if (normalizedStatus === 400) {
-      return NextResponse.json({ error: message || fallbackMessage }, { status: 400 });
+      return NextResponse.json({ error: normalizedErrorMessage, raw: rawMessage }, { status: 400 });
     }
 
     if (normalizedStatus === 404) {
-      return NextResponse.json({ error: message || fallbackMessage }, { status: 404 });
+      return NextResponse.json({ error: normalizedErrorMessage, raw: rawMessage }, { status: 404 });
     }
 
-    return NextResponse.json({ error: message || fallbackMessage }, { status: 503 });
+    return NextResponse.json({ error: normalizedErrorMessage, raw: rawMessage }, { status: 503 });
   }
 }

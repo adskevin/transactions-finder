@@ -65,7 +65,7 @@ describe("POST /api/transactions/submit", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("application/json");
-    expect(await response.json()).toEqual({ data: "Success" });
+    expect(await response.json()).toEqual({ data: "Success", raw: "Correct" });
   });
 
   it("returns 400 and service message for TaskServiceError status 400", async () => {
@@ -79,6 +79,7 @@ describe("POST /api/transactions/submit", () => {
     expect(response.status).toBe(400);
     expect(await response.json()).toEqual({
       error: "Incorrect value in result; no ID specified; value is invalid",
+      raw: "Incorrect value in result; no ID specified; value is invalid",
     });
   });
 
@@ -93,6 +94,7 @@ describe("POST /api/transactions/submit", () => {
     expect(response.status).toBe(404);
     expect(await response.json()).toEqual({
       error: "Value not found for specified ID",
+      raw: "Value not found for specified ID",
     });
   });
 
@@ -105,6 +107,7 @@ describe("POST /api/transactions/submit", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       error: "Error communicating with database",
+      raw: "Error communicating with database",
     });
   });
 
@@ -117,6 +120,7 @@ describe("POST /api/transactions/submit", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({
       error: "Error communicating with database",
+      raw: "",
     });
   });
 });

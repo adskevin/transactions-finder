@@ -1,14 +1,29 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { TransactionsDashboard } from "./components/transactions-dashboard";
 import type { TransactionsApiResponse } from "./transactions-types";
 
 export default function TransactionsPage() {
-  const year = useMemo(() => new Date().getFullYear() - 1, []);
+  const defaultYear = new Date().getFullYear() - 1;
+  const [year, setYear] = useState(defaultYear);
+  const [yearInput, setYearInput] = useState(String(defaultYear));
   const [response, setResponse] = useState<TransactionsApiResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+
+  function submitSelectedYear() {
+    const parsedYear = Number(yearInput);
+
+    if (!Number.isInteger(parsedYear) || parsedYear < 1900) {
+      setError("Please provide a valid year (1900 or later).");
+      return;
+    }
+
+    setLoading(true);
+    setError(null);
+    setYear(parsedYear);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -49,12 +64,36 @@ export default function TransactionsPage() {
           Transactions
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-          Summary of data from{" "}
-          <code className="rounded bg-black/5 px-1 py-0.5 font-mono text-xs dark:bg-white/10">
-            GET /api/transactions
-          </code>{" "}
-          for year <span className="font-medium text-zinc-800 dark:text-zinc-200">{year}</span>.
+          Explore yearly transaction analytics, review the generated payload, and submit the result
+          with mapped API responses.
         </p>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            submitSelectedYear();
+          }}
+          className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+        >
+          <label className="flex flex-col gap-1 text-sm text-zinc-600 dark:text-zinc-300">
+            Year
+            <input
+              type="number"
+              min={1900}
+              value={yearInput}
+              onChange={(event) => setYearInput(event.target.value)}
+              className="w-full rounded-md border border-black/10 bg-white px-3 py-2 text-sm text-zinc-900 outline-none ring-0 transition focus:border-zinc-400 dark:border-white/15 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-500 sm:w-40"
+            />
+          </label>
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center rounded-md border border-black/10 bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 dark:border-white/15 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+          >
+            Load year
+          </button>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Current year: <span className="font-medium">{year}</span>
+          </p>
+        </form>
 
         {loading ? (
           <p className="mt-8 text-sm text-zinc-500 dark:text-zinc-400">Loading…</p>
