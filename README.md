@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Transactions Finder
 
-## Getting Started
+A Next.js application to fetch transactions from an external API, calculate yearly metrics, and submit the final payload for validation.
 
-First, run the development server:
+## Installed stack and dependencies
+
+### Runtime
+
+- `next` `16.2.1`
+- `react` `19.2.4`
+- `react-dom` `19.2.4`
+
+### Development
+
+- `typescript` `^5`
+- `eslint` `^9` + `eslint-config-next` + `eslint-config-prettier`
+- `prettier` `^3.8.1`
+- `vitest` `^4.1.2` (unit tests)
+- `tailwindcss` `^4` + `@tailwindcss/postcss`
+- `@types/node`, `@types/react`, `@types/react-dom`
+
+## Prerequisites
+
+- Node.js 20+ (recommended)
+- npm
+
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure environment variables in `.env`:
+
+```bash
+API_BASE_URL=<external_api_url>
+```
+
+## Running the project
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+App available at [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### Run production build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Quality and tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Unit tests
 
-## Deploy on Vercel
+```bash
+npm test
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Watch mode tests
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run test:watch
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+### Formatting
+
+```bash
+npm run format
+```
+
+### Formatting check (without changing files)
+
+```bash
+npm run format:check
+```
+
+## Main application flow
+
+- `GET /api/transactions`: fetches the task, calculates yearly metrics, and builds the payload.
+- `POST /api/transactions/submit`: sends the payload to the external API and normalizes the response as JSON with a treated message + raw message.
