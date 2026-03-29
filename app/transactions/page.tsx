@@ -28,29 +28,30 @@ export default function TransactionsPage() {
   useEffect(() => {
     let cancelled = false;
 
-    fetch(`/api/transactions?year=${year}`)
-      .then(async (res) => {
+    async function loadTransactions() {
+      try {
+        const res = await fetch(`/api/transactions?year=${year}`);
         const body = (await res.json()) as TransactionsApiResponse & { error?: string };
+
         if (!res.ok) {
           throw new Error(typeof body.error === "string" ? body.error : `Error ${res.status}`);
         }
-        return body;
-      })
-      .then((body) => {
+
         if (!cancelled) {
           setResponse(body);
         }
-      })
-      .catch((e: unknown) => {
+      } catch (e: unknown) {
         if (!cancelled) {
           setError(e instanceof Error ? e.message : "Failed to load data.");
         }
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) {
           setLoading(false);
         }
-      });
+      }
+    }
+
+    void loadTransactions();
 
     return () => {
       cancelled = true;
