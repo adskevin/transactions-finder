@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Transaction Finder",
+  title: "Transactions Finder",
   description: "Filter transactions and send it to verification.",
 };
 
