@@ -42,6 +42,10 @@ export type TransactionsDashboardData = {
   payload: TransactionsDashboardPayload;
 };
 
+export type SubmitTaskApiResponse = {
+  data: string;
+};
+
 export type TransactionsApiResponse = {
   data: TransactionsDashboardData;
 };

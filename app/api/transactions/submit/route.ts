@@ -1,12 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
+import type { TransactionsDashboardPayload } from "@/app/transactions/transactions-types";
+import { submitTask, TaskServiceError } from "@/services/tasks/tasks.service";
 import { httpClient } from "@/lib/http-client";
-import { submitTask, type TaskPayload } from "@/services/tasks/tasks.service";
 
-// To validate, in a real solution, I would use some schema validator like zod or yup
-function isTaskPayload(body: unknown): body is TaskPayload {
+const DEFAULT_ERROR_BY_STATUS: Record<number, string> = {
+  400: "Incorrect value in result; no ID specified; value is invalid",
+  404: "Value not found for specified ID",
+  503: "Error communicating with database",
+};
+
+function isTransactionsDashboardPayload(
+  body: unknown,
+): body is TransactionsDashboardPayload {
   if (body === null || typeof body !== "object") return false;
   const o = body as Record<string, unknown>;
-  return typeof o.id === "string" && Array.isArray(o.transactions);
+  if (typeof o.id !== "string" || !Array.isArray(o.result)) return false;
+  return o.result.every((item) => typeof item === "string");
 }
 
 export async function POST(request: NextRequest) {
@@ -17,18 +26,43 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
 
-  if (!isTaskPayload(body)) {
+  if (!isTransactionsDashboardPayload(body)) {
     return NextResponse.json(
-      { error: "Expected JSON: { id: string, transactions: Transaction[] }" },
+      { error: "Expected JSON: { id: string, result: string[] }" },
       { status: 400 },
     );
   }
 
   try {
-    const data = await submitTask(body, httpClient);
-    return NextResponse.json({ data });
+    await submitTask(body, httpClient);
+    return new NextResponse("Success", {
+      status: 200,
+      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    });
   } catch (e) {
+    const status = e instanceof TaskServiceError ? e.status : 503;
+    const normalizedStatus = [400, 404, 503].includes(status) ? status : 503;
     const message = e instanceof Error ? e.message : "Submit failed";
-    return NextResponse.json({ error: message }, { status: 502 });
+    const fallbackMessage =
+      DEFAULT_ERROR_BY_STATUS[normalizedStatus] ?? DEFAULT_ERROR_BY_STATUS[503];
+
+    if (normalizedStatus === 400) {
+      return NextResponse.json(
+        { error: message || fallbackMessage },
+        { status: 400 },
+      );
+    }
+
+    if (normalizedStatus === 404) {
+      return NextResponse.json(
+        { error: message || fallbackMessage },
+        { status: 404 },
+      );
+    }
+
+    return NextResponse.json(
+      { error: message || fallbackMessage },
+      { status: 503 },
+    );
   }
 }

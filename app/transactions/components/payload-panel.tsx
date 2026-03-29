@@ -1,7 +1,45 @@
+"use client";
+
+import { useState } from "react";
 import type { TransactionsDashboardPayload } from "../transactions-types";
 
-export function PayloadPanel({ payload }: { payload: TransactionsDashboardPayload }) {
+type PayloadPanelProps = {
+  payload: TransactionsDashboardPayload;
+};
+
+export function PayloadPanel({ payload }: PayloadPanelProps) {
   const { id, result } = payload;
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState<string | null>(
+    null,
+  );
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  async function handleSubmitTask() {
+    setSubmitting(true);
+    setSubmitError(null);
+    setSubmitResult(null);
+
+    try {
+      const res = await fetch("/api/transactions/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const text = await res.text();
+
+      if (!res.ok) {
+        setSubmitError(text || `Error ${res.status}`);
+        return;
+      }
+
+      setSubmitResult(text);
+    } catch {
+      setSubmitError("Request failed");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <section className="rounded-lg border border-black/8 bg-white p-6 dark:border-white/10 dark:bg-zinc-950">
@@ -34,6 +72,46 @@ export function PayloadPanel({ payload }: { payload: TransactionsDashboardPayloa
           </dd>
         </div>
       </dl>
+
+      <div className="mt-6 border-t border-black/8 pt-6 dark:border-white/10">
+        <button
+          type="button"
+          onClick={handleSubmitTask}
+          disabled={submitting}
+          className="inline-flex w-full items-center justify-center rounded-lg border border-black/8 bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/15 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:disabled:opacity-60 sm:w-auto"
+        >
+          {submitting ? "Submitting…" : "Submit Task"}
+        </button>
+
+        {submitError ? (
+          <p
+            className="mt-4 rounded-md border border-red-200/80 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200"
+            role="alert"
+          >
+            {submitError}
+          </p>
+        ) : null}
+
+        {submitResult ? (
+          <div className="mt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+              Submit response
+            </h3>
+            <dl className="mt-3 space-y-3 text-sm">
+              <div>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  Result
+                </dt>
+                <dd className="mt-2">
+                  <p className="rounded-md border border-black/8 bg-zinc-50/80 p-3 font-mono text-xs leading-relaxed break-all text-zinc-800 dark:border-white/10 dark:bg-black/40 dark:text-zinc-200">
+                    {submitResult}
+                  </p>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
